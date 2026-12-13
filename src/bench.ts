@@ -27,7 +27,7 @@ for (const [engine, browserType] of Object.entries(engines)) {
     const results = await Promise.all(
       editors.map(async (editor) => {
         const page = await browser.newPage();
-        page.setDefaultTimeout(6000);
+        page.setDefaultTimeout(20000);
         const url = new URL(
           "../dist/" + (editor === "Monaco" ? "monaco" : "fixture") + ".html",
           import.meta.url,
@@ -51,6 +51,8 @@ for (const [engine, browserType] of Object.entries(engines)) {
                   },
                   [editor, dir],
                 );
+                const input = page.locator(editor === "Monaco" ? "textarea.inputarea" : "[contenteditable=true]").first()
+                await input.focus()
                 await page.waitForFunction(() =>
                   document.activeElement?.matches(
                     "textarea,[contenteditable=true]",
