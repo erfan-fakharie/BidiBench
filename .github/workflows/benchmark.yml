@@ -1,5 +1,10 @@
 name: Editor comparison
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'package*.json', 'build.mjs', 'tsconfig.json', '.github/workflows/benchmark.yml']
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

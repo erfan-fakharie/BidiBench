@@ -8,7 +8,7 @@
   <header>
     <img alt="" width="40" height="40" src="mark.svg" /><strong
       >BidiBench</strong
-    ><small>v0.2.0</small>
+    ><small>v1.0.0</small>
     <nav>
       <a href="#cases">Cases</a
       ><a href="https://github.com/erfan-fakharie/BidiBench">GitHub ↗</a>
@@ -43,9 +43,32 @@
     <div class="scroll"><table id="scores"></table></div>
     <p class="note">
       Select a score to inspect its differences. Scores reflect our editing
-      policy. Monaco uses its own base direction. Firefox × Monaco returned empty text in 49 nonempty cases. Treat this pair as inconclusive. Different behavior may be
+      policy. Monaco uses its own base direction. Different behavior may be
       intentional.
     </p>
+    <section class="lab" id="lab">
+      <div>
+        <div class="label">LIVE / YOUR BROWSER</div>
+        <h2>Try a case on your keyboard</h2>
+        <p>
+          Follow the steps in a native textarea. @ marks a key combination. The
+          first fragment is prefilled except for undo cases. Your input stays in
+          this tab.
+        </p>
+        <select id="example" aria-label="Choose a case"></select>
+        <button id="restart">Restart</button>
+      </div>
+      <div>
+        <label for="sandbox" id="instructions"></label>
+        <textarea spellcheck="false" id="sandbox" rows="3"></textarea>
+        <output id="feedback" aria-live="polite"></output>
+        <details>
+          <summary>Expected text and Unicode</summary>
+          <pre id="expectedText"></pre>
+          <small id="points"></small>
+        </details>
+      </div>
+    </section>
     <div class="top" id="cases">
       <h2>Case explorer</h2>
       <button id="reset">Reset filters</button>
@@ -69,10 +92,14 @@
     <div id="rows"></div>
     <button id="more">Show more</button>
     <footer>
+      <p><a href="https://github.com/erfan-fakharie/BidiBench/releases/tag/v1.0.0">Get the CLI ↗</a>
+      <a href="https://github.com/erfan-fakharie/BidiBench/actions/runs/49132556929">Recorded run ↗</a>
+      <a href="https://github.com/erfan-fakharie/BidiBench/blob/main/README.fa.md" lang="fa">راهنمای فارسی</a></p>
       Raw observations &nbsp; <span id="downloads"></span>
       <p id="versions"></p>
     </footer>
   </main>
   <script src="data.js"></script>
   <script src="site.js"></script>
+  <script src="lab.js"></script>
 </html>

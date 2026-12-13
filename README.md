@@ -27,7 +27,7 @@ Open `results/index.html`. The report works offline. Each browser writes a separ
 Install the ESM package from the release. Use Playwright with its browser installed.
 
 ```sh
-npm install -D playwright https://github.com/erfan-fakharie/BidiBench/releases/download/v0.2.0/bidibench-0.2.0.tgz
+npm install -D playwright https://github.com/erfan-fakharie/BidiBench/releases/download/v1.0.0/bidibench-1.0.0.tgz
 npx playwright install chromium
 ```
 
@@ -49,6 +49,38 @@ try {
   await browser.close()
 }
 ```
+
+## Check for regressions
+
+The CLI works with an empty textarea or contenteditable element. Each case reloads the URL, focuses the field and edits its contents. Use a disposable local test page with no autosave or network side effects. Leave out both URL and selector to try a built-in textarea.
+
+```sh
+npx bidibench --case 20
+npx bidibench --url http://localhost:3000/test --selector "#editor" --group fa --out reference
+npx bidibench --url http://localhost:3000/test --selector "#editor" --group fa --baseline reference/report.json --out candidate
+```
+
+- Pick one of `fa-en`, `fa`, `ar`, `he`, `mixed` or a case ID from 1 to 100. Omit both flags to run all cases.
+- Use `--engine all` for Chromium, Firefox and WebKit after installing them. Default is Chromium.
+- Read `report.json`, `summary.md` and mismatch screenshots in the output directory. Use a fresh directory per run. Reports may contain text from the fixture.
+- Baseline mode returns exit code 1 on newly failing cases. Existing differences, changed mismatches and fixes are reported separately. `--strict` fails on any mismatch. Review browser versions when comparing reports. The baseline checks platform, selector and case definitions, but permits browser upgrades and different URLs.
+- The CLI reads value or innerText. Use the adapter API above for editors with custom models, virtualization or shadow DOM.
+
+## GitHub Action
+
+On an Ubuntu runner with your test server running and repo checked out, add this step. Leave out baseline on the first run, inspect the artifact and commit a reviewed reference JSON. Generate it on the same OS with the same options.
+
+```yaml
+- uses: erfan-fakharie/BidiBench@v1.0.0
+  with:
+    url: http://localhost:3000/test
+    selector: "#editor"
+    engine: chromium
+    group: he
+    baseline: tests/reference.json
+```
+
+The action attaches a summary and uploads results. Use only a trusted, isolated test fixture. See the [integration workflow](.github/workflows/cli.yml).
 
 ## Method
 

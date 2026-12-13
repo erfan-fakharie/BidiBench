@@ -21,6 +21,12 @@ const runs = ["chromium", "firefox", "webkit"].map((engine) => {
   return run;
 });
 if (out !== "docs")
-  for (const file of ["index.html", "site.css", "site.js", "mark.svg"])
+  for (const file of [
+    "index.html",
+    "site.css",
+    "site.js",
+    "lab.js",
+    "mark.svg",
+  ])
     copyFileSync("docs/" + file, out + "/" + file);
 writeFileSync(out + "/data.js", "const runs=" + JSON.stringify(runs) + ";");

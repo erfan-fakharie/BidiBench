@@ -49,10 +49,10 @@ for (const editor of unique("editor")) {
     const items = run.results.filter((x) => x.editor === editor);
     const n = items.filter((x) => x.pass).length;
     const b = add(tr.insertCell(), "button", n + " / " + items.length);
-    if(items.filter(x=>x.expected && !x.actual).length>20){
-      b.textContent="Inconclusive"
-      b.style.background="#ffe6cb"
-    }else b.style.setProperty("--score", (100 * n) / items.length + "%");
+    if (items.filter((x) => x.expected && !x.actual).length > 20) {
+      b.textContent = "Inconclusive";
+      b.style.background = "#ffe6cb";
+    } else b.style.setProperty("--score", (100 * n) / items.length + "%");
     b.setAttribute(
       "aria-label",
       editor + " " + run.engine + " " + n + " matches, view differences",
@@ -68,7 +68,7 @@ for (const editor of unique("editor")) {
   }
 }
 function clearFilters() {
-  for (const f of document.querySelectorAll("input,select")) f.value = "";
+  for (const f of document.querySelectorAll(".filters input,.filters select")) f.value = "";
 }
 let limit = 25;
 function render() {
@@ -126,7 +126,7 @@ function render() {
   }
   $("more").hidden = list.length <= limit;
 }
-for (const f of document.querySelectorAll("input,select"))
+for (const f of document.querySelectorAll(".filters input,.filters select"))
   f.oninput = () => {
     limit = 25;
     render();

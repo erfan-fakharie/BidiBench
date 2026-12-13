@@ -1,4 +1,14 @@
-# بیدی‌بنچ
+# بیدی‌بنچ ۱.۰.۰
+
+برای آزمایش مستقیم سناریوی ۲۰، بسته را از انتشار رسمی گیت‌هاب نصب کنید.
+
+```sh
+npm install -D playwright https://github.com/erfan-fakharie/BidiBench/releases/download/v1.0.0/bidibench-1.0.0.tgz
+npx playwright install chromium
+npx bidibench --case 20
+```
+
+برای مقایسهٔ نسخه‌ها، خروجی اجرای قبلی را با گزینهٔ `--baseline` معرفی کنید. اگر آزمایشی قبلاً موفق بوده و حالا نتیجه فرق کند، اجرای خودکار با خطا تمام می‌شود. در راهنمای انگلیسی نمونهٔ GitHub Action آمده است. فقط از صفحهٔ آزمایشی خالی و بدون ذخیرهٔ خودکار استفاده کنید.
 
 [نتایج تعاملی](https://erfan-fakharie.github.io/BidiBench/) · [راهنمای فنی](README.md)
 
