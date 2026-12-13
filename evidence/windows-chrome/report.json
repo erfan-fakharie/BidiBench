@@ -1,0 +1,834 @@
+{
+  "env": "win32 · Chromium 158.0.8127.108 · codemirror 6.0.2 · @tiptap/core 3.35.2 · quill 2.0.3 · playwright 1.66.0",
+  "score": "CodeMirror 20/20 · Tiptap 19/20 · Quill 19/20",
+  "results": [
+    {
+      "editor": "CodeMirror",
+      "id": 1,
+      "name": "Switch to Latin",
+      "dir": "rtl",
+      "steps": [
+        "نصب ",
+        "React"
+      ],
+      "expected": "نصب React",
+      "actual": "نصب React",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 2,
+      "name": "Switch to Persian",
+      "dir": "ltr",
+      "steps": [
+        "Hello ",
+        "دنیا"
+      ],
+      "expected": "Hello دنیا",
+      "actual": "Hello دنیا",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 3,
+      "name": "Persian digits",
+      "dir": "rtl",
+      "steps": [
+        "نسخه ",
+        "v2.1",
+        "، شماره ۴۲"
+      ],
+      "expected": "نسخه v2.1، شماره ۴۲",
+      "actual": "نسخه v2.1، شماره ۴۲",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 4,
+      "name": "Persian question mark",
+      "dir": "rtl",
+      "steps": [
+        "آیا API",
+        " آماده است",
+        "؟"
+      ],
+      "expected": "آیا API آماده است؟",
+      "actual": "آیا API آماده است؟",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 5,
+      "name": "Zero-width non-joiner",
+      "dir": "rtl",
+      "steps": [
+        "من Git را می",
+        "‌",
+        "بینم"
+      ],
+      "expected": "من Git را می‌بینم",
+      "actual": "من Git را می‌بینم",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 6,
+      "name": "Nested punctuation",
+      "dir": "ltr",
+      "steps": [
+        "run(",
+        "\"سلام\"",
+        ");"
+      ],
+      "expected": "run(\"سلام\");",
+      "actual": "run(\"سلام\");",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 7,
+      "name": "Remove Latin suffix",
+      "dir": "rtl",
+      "steps": [
+        "کد JSx",
+        "@Backspace"
+      ],
+      "expected": "کد JS",
+      "actual": "کد JS",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 8,
+      "name": "Remove Persian suffix",
+      "dir": "ltr",
+      "steps": [
+        "ID سلامم",
+        "@Backspace"
+      ],
+      "expected": "ID سلام",
+      "actual": "ID سلام",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 9,
+      "name": "Delete emoji cluster",
+      "dir": "rtl",
+      "steps": [
+        "سلام AI🚀",
+        "@Backspace"
+      ],
+      "expected": "سلام AI",
+      "actual": "سلام AI",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 10,
+      "name": "Replace all",
+      "dir": "ltr",
+      "steps": [
+        "old متن",
+        "@Control+a",
+        "جدید new"
+      ],
+      "expected": "جدید new",
+      "actual": "جدید new",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 11,
+      "name": "Split paragraph",
+      "dir": "rtl",
+      "steps": [
+        "نصب npm",
+        "@Enter",
+        "اجرا run"
+      ],
+      "expected": "نصب npm\nاجرا run",
+      "actual": "نصب npm\nاجرا run",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 12,
+      "name": "Join paragraphs",
+      "dir": "ltr",
+      "steps": [
+        "Hello سلام",
+        "@Enter",
+        "@Backspace",
+        "!"
+      ],
+      "expected": "Hello سلام!",
+      "actual": "Hello سلام!",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 13,
+      "name": "Undo insert",
+      "dir": "rtl",
+      "steps": [
+        "سلام Git",
+        "@Control+z"
+      ],
+      "expected": "",
+      "actual": "",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 14,
+      "name": "Redo insert",
+      "dir": "ltr",
+      "steps": [
+        "Git سلام",
+        "@Control+z",
+        "@Control+y"
+      ],
+      "expected": "Git سلام",
+      "actual": "Git سلام",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 15,
+      "name": "Visual right in Persian",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@ArrowRight",
+        "|"
+      ],
+      "expected": "API سلا|م",
+      "actual": "API سلا|م",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 16,
+      "name": "Visual left in Latin",
+      "dir": "ltr",
+      "steps": [
+        "سلام API",
+        "@ArrowLeft",
+        "|"
+      ],
+      "expected": "سلام AP|I",
+      "actual": "سلام AP|I",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 17,
+      "name": "Replace RTL selection",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@Shift+ArrowRight",
+        "X"
+      ],
+      "expected": "API سلاX",
+      "actual": "API سلاX",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 18,
+      "name": "Replace LTR selection",
+      "dir": "ltr",
+      "steps": [
+        "سلام API",
+        "@Shift+ArrowLeft",
+        "ی"
+      ],
+      "expected": "سلام APی",
+      "actual": "سلام APی",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 19,
+      "name": "Forward delete RTL",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@ArrowRight",
+        "@Delete"
+      ],
+      "expected": "API سلا",
+      "actual": "API سلا",
+      "pass": true
+    },
+    {
+      "editor": "CodeMirror",
+      "id": 20,
+      "name": "Cross script boundary",
+      "dir": "ltr",
+      "steps": [
+        "ID سلامA",
+        "@ArrowLeft",
+        "@ArrowLeft",
+        "|"
+      ],
+      "expected": "ID س|لامA",
+      "actual": "ID س|لامA",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 1,
+      "name": "Switch to Latin",
+      "dir": "rtl",
+      "steps": [
+        "نصب ",
+        "React"
+      ],
+      "expected": "نصب React",
+      "actual": "نصب React",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 2,
+      "name": "Switch to Persian",
+      "dir": "ltr",
+      "steps": [
+        "Hello ",
+        "دنیا"
+      ],
+      "expected": "Hello دنیا",
+      "actual": "Hello دنیا",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 3,
+      "name": "Persian digits",
+      "dir": "rtl",
+      "steps": [
+        "نسخه ",
+        "v2.1",
+        "، شماره ۴۲"
+      ],
+      "expected": "نسخه v2.1، شماره ۴۲",
+      "actual": "نسخه v2.1، شماره ۴۲",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 4,
+      "name": "Persian question mark",
+      "dir": "rtl",
+      "steps": [
+        "آیا API",
+        " آماده است",
+        "؟"
+      ],
+      "expected": "آیا API آماده است؟",
+      "actual": "آیا API آماده است؟",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 5,
+      "name": "Zero-width non-joiner",
+      "dir": "rtl",
+      "steps": [
+        "من Git را می",
+        "‌",
+        "بینم"
+      ],
+      "expected": "من Git را می‌بینم",
+      "actual": "من Git را می‌بینم",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 6,
+      "name": "Nested punctuation",
+      "dir": "ltr",
+      "steps": [
+        "run(",
+        "\"سلام\"",
+        ");"
+      ],
+      "expected": "run(\"سلام\");",
+      "actual": "run(\"سلام\");",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 7,
+      "name": "Remove Latin suffix",
+      "dir": "rtl",
+      "steps": [
+        "کد JSx",
+        "@Backspace"
+      ],
+      "expected": "کد JS",
+      "actual": "کد JS",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 8,
+      "name": "Remove Persian suffix",
+      "dir": "ltr",
+      "steps": [
+        "ID سلامم",
+        "@Backspace"
+      ],
+      "expected": "ID سلام",
+      "actual": "ID سلام",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 9,
+      "name": "Delete emoji cluster",
+      "dir": "rtl",
+      "steps": [
+        "سلام AI🚀",
+        "@Backspace"
+      ],
+      "expected": "سلام AI",
+      "actual": "سلام AI",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 10,
+      "name": "Replace all",
+      "dir": "ltr",
+      "steps": [
+        "old متن",
+        "@Control+a",
+        "جدید new"
+      ],
+      "expected": "جدید new",
+      "actual": "جدید new",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 11,
+      "name": "Split paragraph",
+      "dir": "rtl",
+      "steps": [
+        "نصب npm",
+        "@Enter",
+        "اجرا run"
+      ],
+      "expected": "نصب npm\nاجرا run",
+      "actual": "نصب npm\nاجرا run",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 12,
+      "name": "Join paragraphs",
+      "dir": "ltr",
+      "steps": [
+        "Hello سلام",
+        "@Enter",
+        "@Backspace",
+        "!"
+      ],
+      "expected": "Hello سلام!",
+      "actual": "Hello سلام!",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 13,
+      "name": "Undo insert",
+      "dir": "rtl",
+      "steps": [
+        "سلام Git",
+        "@Control+z"
+      ],
+      "expected": "",
+      "actual": "",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 14,
+      "name": "Redo insert",
+      "dir": "ltr",
+      "steps": [
+        "Git سلام",
+        "@Control+z",
+        "@Control+y"
+      ],
+      "expected": "Git سلام",
+      "actual": "Git سلام",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 15,
+      "name": "Visual right in Persian",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@ArrowRight",
+        "|"
+      ],
+      "expected": "API سلا|م",
+      "actual": "API سلا|م",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 16,
+      "name": "Visual left in Latin",
+      "dir": "ltr",
+      "steps": [
+        "سلام API",
+        "@ArrowLeft",
+        "|"
+      ],
+      "expected": "سلام AP|I",
+      "actual": "سلام AP|I",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 17,
+      "name": "Replace RTL selection",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@Shift+ArrowRight",
+        "X"
+      ],
+      "expected": "API سلاX",
+      "actual": "API سلاX",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 18,
+      "name": "Replace LTR selection",
+      "dir": "ltr",
+      "steps": [
+        "سلام API",
+        "@Shift+ArrowLeft",
+        "ی"
+      ],
+      "expected": "سلام APی",
+      "actual": "سلام APی",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 19,
+      "name": "Forward delete RTL",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@ArrowRight",
+        "@Delete"
+      ],
+      "expected": "API سلا",
+      "actual": "API سلا",
+      "pass": true
+    },
+    {
+      "editor": "Tiptap",
+      "id": 20,
+      "name": "Cross script boundary",
+      "dir": "ltr",
+      "steps": [
+        "ID سلامA",
+        "@ArrowLeft",
+        "@ArrowLeft",
+        "|"
+      ],
+      "expected": "ID س|لامA",
+      "actual": "ID سلا|مA",
+      "pass": false
+    },
+    {
+      "editor": "Quill",
+      "id": 1,
+      "name": "Switch to Latin",
+      "dir": "rtl",
+      "steps": [
+        "نصب ",
+        "React"
+      ],
+      "expected": "نصب React",
+      "actual": "نصب React",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 2,
+      "name": "Switch to Persian",
+      "dir": "ltr",
+      "steps": [
+        "Hello ",
+        "دنیا"
+      ],
+      "expected": "Hello دنیا",
+      "actual": "Hello دنیا",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 3,
+      "name": "Persian digits",
+      "dir": "rtl",
+      "steps": [
+        "نسخه ",
+        "v2.1",
+        "، شماره ۴۲"
+      ],
+      "expected": "نسخه v2.1، شماره ۴۲",
+      "actual": "نسخه v2.1، شماره ۴۲",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 4,
+      "name": "Persian question mark",
+      "dir": "rtl",
+      "steps": [
+        "آیا API",
+        " آماده است",
+        "؟"
+      ],
+      "expected": "آیا API آماده است؟",
+      "actual": "آیا API آماده است؟",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 5,
+      "name": "Zero-width non-joiner",
+      "dir": "rtl",
+      "steps": [
+        "من Git را می",
+        "‌",
+        "بینم"
+      ],
+      "expected": "من Git را می‌بینم",
+      "actual": "من Git را می‌بینم",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 6,
+      "name": "Nested punctuation",
+      "dir": "ltr",
+      "steps": [
+        "run(",
+        "\"سلام\"",
+        ");"
+      ],
+      "expected": "run(\"سلام\");",
+      "actual": "run(\"سلام\");",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 7,
+      "name": "Remove Latin suffix",
+      "dir": "rtl",
+      "steps": [
+        "کد JSx",
+        "@Backspace"
+      ],
+      "expected": "کد JS",
+      "actual": "کد JS",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 8,
+      "name": "Remove Persian suffix",
+      "dir": "ltr",
+      "steps": [
+        "ID سلامم",
+        "@Backspace"
+      ],
+      "expected": "ID سلام",
+      "actual": "ID سلام",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 9,
+      "name": "Delete emoji cluster",
+      "dir": "rtl",
+      "steps": [
+        "سلام AI🚀",
+        "@Backspace"
+      ],
+      "expected": "سلام AI",
+      "actual": "سلام AI",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 10,
+      "name": "Replace all",
+      "dir": "ltr",
+      "steps": [
+        "old متن",
+        "@Control+a",
+        "جدید new"
+      ],
+      "expected": "جدید new",
+      "actual": "جدید new",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 11,
+      "name": "Split paragraph",
+      "dir": "rtl",
+      "steps": [
+        "نصب npm",
+        "@Enter",
+        "اجرا run"
+      ],
+      "expected": "نصب npm\nاجرا run",
+      "actual": "نصب npm\nاجرا run",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 12,
+      "name": "Join paragraphs",
+      "dir": "ltr",
+      "steps": [
+        "Hello سلام",
+        "@Enter",
+        "@Backspace",
+        "!"
+      ],
+      "expected": "Hello سلام!",
+      "actual": "Hello سلام!",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 13,
+      "name": "Undo insert",
+      "dir": "rtl",
+      "steps": [
+        "سلام Git",
+        "@Control+z"
+      ],
+      "expected": "",
+      "actual": "",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 14,
+      "name": "Redo insert",
+      "dir": "ltr",
+      "steps": [
+        "Git سلام",
+        "@Control+z",
+        "@Control+y"
+      ],
+      "expected": "Git سلام",
+      "actual": "Git سلام",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 15,
+      "name": "Visual right in Persian",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@ArrowRight",
+        "|"
+      ],
+      "expected": "API سلا|م",
+      "actual": "API سلا|م",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 16,
+      "name": "Visual left in Latin",
+      "dir": "ltr",
+      "steps": [
+        "سلام API",
+        "@ArrowLeft",
+        "|"
+      ],
+      "expected": "سلام AP|I",
+      "actual": "سلام AP|I",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 17,
+      "name": "Replace RTL selection",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@Shift+ArrowRight",
+        "X"
+      ],
+      "expected": "API سلاX",
+      "actual": "API سلاX",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 18,
+      "name": "Replace LTR selection",
+      "dir": "ltr",
+      "steps": [
+        "سلام API",
+        "@Shift+ArrowLeft",
+        "ی"
+      ],
+      "expected": "سلام APی",
+      "actual": "سلام APی",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 19,
+      "name": "Forward delete RTL",
+      "dir": "rtl",
+      "steps": [
+        "API سلام",
+        "@ArrowRight",
+        "@Delete"
+      ],
+      "expected": "API سلا",
+      "actual": "API سلا",
+      "pass": true
+    },
+    {
+      "editor": "Quill",
+      "id": 20,
+      "name": "Cross script boundary",
+      "dir": "ltr",
+      "steps": [
+        "ID سلامA",
+        "@ArrowLeft",
+        "@ArrowLeft",
+        "|"
+      ],
+      "expected": "ID س|لامA",
+      "actual": "ID سلا|مA",
+      "pass": false
+    }
+  ]
+}

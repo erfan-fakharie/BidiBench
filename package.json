@@ -1,0 +1,23 @@
+{
+  "name": "bidibench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Persian–English editing checks for open-source web editors",
+  "scripts": {
+    "test": "node src/run.ts",
+    "check": "tsc"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@codemirror/view": "^6.44.3",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@types/node": "^26.6.12",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "quill": "^2.0.3",
+    "typescript": "^7.0.2"
+  }
+}

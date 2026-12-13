@@ -1,0 +1,73 @@
+// A leading @ sends a key. Other strings are committed text.
+export const cases: [string, "rtl" | "ltr", string[], string][] = [
+  ["Switch to Latin", "rtl", ["نصب ", "React"], "نصب React"],
+  ["Switch to Persian", "ltr", ["Hello ", "دنیا"], "Hello دنیا"],
+  [
+    "Persian digits",
+    "rtl",
+    ["نسخه ", "v2.1", "، شماره ۴۲"],
+    "نسخه v2.1، شماره ۴۲",
+  ],
+  [
+    "Persian question mark",
+    "rtl",
+    ["آیا API", " آماده است", "؟"],
+    "آیا API آماده است؟",
+  ],
+  [
+    "Zero-width non-joiner",
+    "rtl",
+    ["من Git را می", "\u200c", "بینم"],
+    "من Git را می‌بینم",
+  ],
+  ["Nested punctuation", "ltr", ["run(", '"سلام"', ");"], 'run("سلام");'],
+  ["Remove Latin suffix", "rtl", ["کد JSx", "@Backspace"], "کد JS"],
+  ["Remove Persian suffix", "ltr", ["ID سلامم", "@Backspace"], "ID سلام"],
+  ["Delete emoji cluster", "rtl", ["سلام AI🚀", "@Backspace"], "سلام AI"],
+  ["Replace all", "ltr", ["old متن", "@Control+a", "جدید new"], "جدید new"],
+  [
+    "Split paragraph",
+    "rtl",
+    ["نصب npm", "@Enter", "اجرا run"],
+    "نصب npm\nاجرا run",
+  ],
+  [
+    "Join paragraphs",
+    "ltr",
+    ["Hello سلام", "@Enter", "@Backspace", "!"],
+    "Hello سلام!",
+  ],
+  ["Undo insert", "rtl", ["سلام Git", "@Control+z"], ""],
+  ["Redo insert", "ltr", ["Git سلام", "@Control+z", "@Control+y"], "Git سلام"],
+  [
+    "Visual right in Persian",
+    "rtl",
+    ["API سلام", "@ArrowRight", "|"],
+    "API سلا|م",
+  ],
+  ["Visual left in Latin", "ltr", ["سلام API", "@ArrowLeft", "|"], "سلام AP|I"],
+  [
+    "Replace RTL selection",
+    "rtl",
+    ["API سلام", "@Shift+ArrowRight", "X"],
+    "API سلاX",
+  ],
+  [
+    "Replace LTR selection",
+    "ltr",
+    ["سلام API", "@Shift+ArrowLeft", "ی"],
+    "سلام APی",
+  ],
+  [
+    "Forward delete RTL",
+    "rtl",
+    ["API سلام", "@ArrowRight", "@Delete"],
+    "API سلا",
+  ],
+  [
+    "Cross script boundary",
+    "ltr",
+    ["ID سلامA", "@ArrowLeft", "@ArrowLeft", "|"],
+    "ID س|لامA",
+  ],
+];
