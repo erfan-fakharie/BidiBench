@@ -1,47 +1,65 @@
+<img src="docs/mark.svg" width="64" alt="BidiBench logo">
+
 # BidiBench
 
 What happens when you press **← twice** at the end of `ID سلامA`?
 
-BidiBench replays 20 Persian–English editing scenarios in three web editors. It reads each editor's document model after the last operation, so a misplaced insertion can be reproduced without guessing the caret position from a screenshot.
+Compare Persian, Arabic, Hebrew and English editing across CodeMirror, Tiptap, Quill, Lexical, Slate and Monaco. Inspect the logical text stored after each sequence.
 
-[فارسی](README.fa.md) · [Test cases](src/cases.ts) · [Recorded results](evidence/windows-chrome/report.json)
+[Interactive results](https://erfan-fakharie.github.io/BidiBench/) · [فارسی](README.fa.md) · [Test cases](src/cases.ts) · [CI](https://github.com/erfan-fakharie/BidiBench/actions)
 
-## Windows baseline
+## Run the reference suite
 
-Chrome 158.0.8127.108 on Windows, Playwright 1.66.0. Two consecutive runs produced identical JSON.
-
-| Editor | Matches | Scenario 20 marker offset¹ |
-| --- | ---: | ---: |
-| [CodeMirror 6.0.2](https://github.com/codemirror/basic-setup) | 20/20 | 4 |
-| [Tiptap 3.35.2](https://github.com/ueberdosis/tiptap) | 19/20 | [6](evidence/windows-chrome/Tiptap-20.png) |
-| [Quill 2.0.3](https://github.com/slab/quill) | 19/20 | [6](evidence/windows-chrome/Quill-20.png) |
-
-¹ Zero-based UTF-16 offset in the logical string. In an LTR paragraph, insert `ID سلامA`, press ArrowLeft twice and insert a vertical bar. Under the suite's visual movement policy, the first step moves past A and the next past the visually rightmost Persian letter. The marker then follows س in storage order. The other observed result places it before م. Both are recorded as observations. Browser defaults and editor navigation policies can differ.
-
-## Run locally
-
-Use Node.js 24 and npm on Windows or Linux.
+Use Node.js 24 on Windows or Linux.
 
 ```sh
 npm ci
-npx playwright install chromium --only-shell
+npx playwright install --with-deps chromium firefox webkit
 npm run check
 npm test
+node report.mjs
 ```
 
-Open **results/index.html** to inspect steps, expected strings and differences. The JSON file records all outcomes. Only screenshots linked from the current report belong to that run. To use installed Chrome, set the environment variable `BROWSER_CHANNEL=chrome`.
+Open `results/index.html`. The report works offline. Each browser writes a separate JSON file and up to two sample screenshots per editor. Set the environment variable `ENGINE` to chromium, firefox or webkit for a single run. Building the combined report needs all three files. For a quick check run `npm run build` then `node src/bench.ts --smoke`. Comparison exits successfully on differences unless you pass `npm test -- --strict`. Infrastructure errors always fail.
 
-By default a completed comparison exits successfully even with differences. Run `npm test -- --strict` to fail on any difference. Setup and runtime errors always fail.
+## Test your own editor
 
-## Scope
+Install the ESM package from the release. Use Playwright with its browser installed.
 
-- Every case starts in an empty editor with explicit paragraph direction and a focus check.
-- Text uses Playwright insertText. Navigation, deletion, selection and history use keyboard shortcuts. Selection and caret position are inferred through edits.
-- The checks cover mixed punctuation, digits, ZWNJ, emoji deletion, paragraphs and editing commands. They do not measure glyph quality, native IME composition, clipboard behavior or accessibility.
-- Scores describe these fixtures only. Avoid ranking general RTL support from a single browser or reporting an upstream bug without a minimal reproduction.
+```sh
+npm install -D playwright https://github.com/erfan-fakharie/BidiBench/releases/download/v0.2.0/bidibench-0.2.0.tgz
+npx playwright install chromium
+```
+
+```js
+import { chromium } from 'playwright'
+import { testCase } from 'bidibench'
+const browser = await chromium.launch()
+try {
+  const page = await browser.newPage()
+  const result = await testCase(page, {
+    async reset(page, dir) {
+      await page.setContent(`<textarea dir="${dir}"></textarea>`)
+      await page.locator('textarea').focus()
+    },
+    read: page => page.locator('textarea').inputValue()
+  }, 20)
+  console.log(result)
+} finally {
+  await browser.close()
+}
+```
+
+## Method
+
+The 100 unique input sequences comprise the original 20 Persian–English cases, 20 operations repeated with Persian, Arabic and Hebrew examples (60 cases), and 20 mixed or script-specific cases. Each run starts with an empty editor. The requested direction is applied where supported. Monaco uses its own layout and Lexical may infer paragraph direction. Slate and Lexical use plain paragraphs. The final string comes from the editor model. CRLF in Monaco is normalized to LF and Quill's required terminal newline is removed.
+
+Text is committed via Playwright insertText, with real keyboard commands for editing. This tests logical text, not visual shaping, IME composition, mouse selection or accessibility. Movement cases use a visual policy. Undo grouping, default shortcuts, emoji deletion and word direction can differ by platform. Every mismatch is a candidate for review, not a confirmed bug. Perfect agreement here does not imply full RTL support.
+
+The site ships a recorded Linux snapshot. CI artifacts contain newer individual runs. The 0.1.0 Windows results in evidence/ use a smaller corpus and different versions. Compare like environments.
 
 ## Contribute
 
-Add a small case in [cases.ts](src/cases.ts) with a name, direction, steps and expected logical string. Prefix key commands with @. Explain any visual-order assumption and attach the browser version and actual string. Run the suite twice and include unexpected differences in your PR. Use synthetic text only.
+Include a minimal input sequence, requested direction, expected Unicode string, platform and browser versions. Explain direction assumptions and avoid private data. Run the suite twice before reporting differences upstream.
 
 MIT licensed.

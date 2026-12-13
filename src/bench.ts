@@ -51,8 +51,14 @@ for (const [engine, browserType] of Object.entries(engines)) {
                   },
                   [editor, dir],
                 );
-                const input = page.locator(editor === "Monaco" ? "textarea.inputarea" : "[contenteditable=true]").first()
-                await input.focus()
+                const input = page
+                  .locator(
+                    editor === "Monaco"
+                      ? "textarea.inputarea"
+                      : "[contenteditable=true]",
+                  )
+                  .first();
+                await input.focus();
                 await page.waitForFunction(() =>
                   document.activeElement?.matches(
                     "textarea,[contenteditable=true]",
@@ -72,11 +78,9 @@ for (const [engine, browserType] of Object.entries(engines)) {
           if (fault) throw Error(editor + " " + id + " " + fault);
           rows.push({ ...row, editor, engine });
           if (!row.pass && rows.filter((x) => !x.pass).length <= 2)
-            await page
-              .locator("main")
-              .screenshot({
-                path: out + "/" + engine + "-" + editor + "-" + id + ".png",
-              });
+            await page.locator("main").screenshot({
+              path: out + "/" + engine + "-" + editor + "-" + id + ".png",
+            });
         }
         await page.close();
         console.log(

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>BidiBench · Bidirectional editing results</title
+  ><link rel="icon" href="mark.svg" /><link rel="stylesheet" href="site.css" />
+  <header>
+    <img alt="" width="40" height="40" src="mark.svg" /><strong
+      >BidiBench</strong
+    ><small>v0.2.0</small>
+    <nav>
+      <a href="#cases">Cases</a
+      ><a href="https://github.com/erfan-fakharie/BidiBench">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <div>
+        <div class="label" id="environment">EDITOR COMPARISON</div>
+        <h1>Editing in both directions</h1>
+        <p>
+          Compare what six editors store after the same keystrokes in Persian,
+          Arabic, Hebrew and English.
+        </p>
+        <a href="https://github.com/erfan-fakharie/BidiBench#method"
+          >Read the method ↗</a
+        >
+      </div>
+      <aside>
+        <div class="label">CASE 020 &nbsp; / &nbsp; MOVE LEFT TWICE</div>
+        <div dir="ltr" class="sample">ID سلامA</div>
+        <div class="keys">← &nbsp; ← &nbsp; + &nbsp; |</div>
+        <div id="variants"></div>
+      </aside>
+    </section>
+    <div class="top">
+      <h2>Matches by editor</h2>
+      <a href="https://github.com/erfan-fakharie/BidiBench/actions"
+        >Latest CI ↗</a
+      >
+    </div>
+    <div class="scroll"><table id="scores"></table></div>
+    <p class="note">
+      Select a score to inspect its differences. Scores reflect our editing
+      policy. Monaco uses its own base direction. Firefox × Monaco returned empty text in 49 nonempty cases. Treat this pair as inconclusive. Different behavior may be
+      intentional.
+    </p>
+    <div class="top" id="cases">
+      <h2>Case explorer</h2>
+      <button id="reset">Reset filters</button>
+    </div>
+    <div class="filters">
+      <input
+        type="search"
+        aria-label="Search cases"
+        placeholder="Search text or case ID"
+        id="search"
+      /><select id="engine" aria-label="Browser"></select
+      ><select id="editor" aria-label="Editor"></select
+      ><select id="group" aria-label="Language group"></select
+      ><select id="match" aria-label="Result">
+        <option value="">All outcomes</option>
+        <option value="diff">Differences</option>
+        <option value="pass">Matches</option>
+      </select>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div id="rows"></div>
+    <button id="more">Show more</button>
+    <footer>
+      Raw observations &nbsp; <span id="downloads"></span>
+      <p id="versions"></p>
+    </footer>
+  </main>
+  <script src="data.js"></script>
+  <script src="site.js"></script>
+</html>
