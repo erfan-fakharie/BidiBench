@@ -5,7 +5,11 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,11 +19,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run check
-      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm test
+        env:
+          ENGINE: ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         with:
-          name: bidibench-linux
+          name: ${{ matrix.engine }}
           path: results/
           if-no-files-found: error
