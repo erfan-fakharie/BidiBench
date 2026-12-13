@@ -1,0 +1,20 @@
+name: Public interface
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test test/compare.test.js
+      - uses: ./
+        with:
+          url: file://${{ github.workspace }}/examples/textarea.html
+          selector: "#editor"
+          group: he
+      - run: node cli.js --url "file://$GITHUB_WORKSPACE/examples/textarea.html" --selector '#editor' --group he --baseline bidibench-results/report.json --out replay
+      - run: npm pack

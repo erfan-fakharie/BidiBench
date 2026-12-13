@@ -1,6 +1,12 @@
 {
   "name": "bidibench",
-  "version": "0.2.0",
+  "version": "1.0.0",
+  "bin": {
+    "bidibench": "cli.js"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
   "description": "100 bidirectional editing checks for Playwright",
   "repository": "github:erfan-fakharie/BidiBench",
   "homepage": "https://erfan-fakharie.github.io/BidiBench/",
@@ -11,6 +17,8 @@
     }
   },
   "files": [
+    "cli.js",
+    "compare.js",
     "dist/index.js",
     "dist/index.d.ts",
     "dist/cases.d.ts",

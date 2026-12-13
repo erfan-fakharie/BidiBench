@@ -22,11 +22,16 @@ mkdirSync(out, { recursive: true });
 const runs = [];
 for (const [engine, browserType] of Object.entries(engines)) {
   if (process.env.ENGINE && process.env.ENGINE !== engine) continue;
+  // Keep the Firefox textarea input bridge independent from other focused pages.
+  const isolated =
+    engine === "firefox" ? await browserType.launch() : undefined;
   const browser = await browserType.launch();
   try {
     const results = await Promise.all(
       editors.map(async (editor) => {
-        const page = await browser.newPage();
+        const page = await (
+          editor === "Monaco" && isolated ? isolated : browser
+        ).newPage();
         page.setDefaultTimeout(20000);
         const url = new URL(
           "../dist/" + (editor === "Monaco" ? "monaco" : "fixture") + ".html",
@@ -102,7 +107,7 @@ for (const [engine, browserType] of Object.entries(engines)) {
     runs.push(run);
     writeFileSync(out + "/" + engine + ".json", JSON.stringify(run));
   } finally {
-    await browser.close();
+    await Promise.all([browser.close(), isolated?.close()]);
   }
 }
 if (!runs.length) throw Error("Unknown ENGINE");

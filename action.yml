@@ -1,0 +1,60 @@
+name: BidiBench regression check
+description: Compare a local web editor against a committed BidiBench baseline
+inputs:
+  url:
+    description: URL of a disposable empty editor fixture
+    required: true
+  selector:
+    description: CSS selector for a textarea or contenteditable
+    required: true
+  engine:
+    description: Playwright browser engine or all
+    default: chromium
+  baseline:
+    description: Path to an optional committed report.json
+    default: ""
+  group:
+    description: Optional group such as ar, fa or he
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+    - name: Install isolated runner
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npm ci --ignore-scripts
+        node build.mjs
+    - name: Check editing behavior
+      shell: bash
+      env:
+        TARGET_URL: ${{ inputs.url }}
+        TARGET_SELECTOR: ${{ inputs.selector }}
+        BASELINE: ${{ inputs.baseline }}
+        ENGINE: ${{ inputs.engine }}
+        GROUP: ${{ inputs.group }}
+      run: |
+        case "$ENGINE" in
+          chromium|firefox|webkit) engines=("$ENGINE");;
+          all) engines=(chromium firefox webkit);;
+          *) exit 2;;
+        esac
+        "$GITHUB_ACTION_PATH/node_modules/.bin/playwright" install --with-deps "${engines[@]}"
+        options=()
+        if [[ -n "$BASELINE" ]]; then options+=(--baseline "$BASELINE"); fi
+        if [[ -n "$GROUP" ]]; then options+=(--group "$GROUP"); fi
+        node "$GITHUB_ACTION_PATH/cli.js" --url "$TARGET_URL" --selector "$TARGET_SELECTOR" --engine "$ENGINE" "${options[@]}"
+    - name: Attach summary
+      if: always()
+      shell: bash
+      run: |
+        if [[ -f bidibench-results/summary.md ]]; then cat bidibench-results/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: bidibench-${{ inputs.engine }}-${{ inputs.group }}
+        path: bidibench-results/
+        if-no-files-found: ignore
