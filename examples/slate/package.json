@@ -1,0 +1,18 @@
+{
+  "name": "slate-bidi-reproduction",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node reproduce.js"
+  },
+  "devDependencies": {
+    "bidibench": "1.0.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "slate": "0.147.8",
+    "slate-dom": "0.147.10",
+    "slate-react": "0.147.9"
+  }
+}
