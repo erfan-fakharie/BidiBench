@@ -2,11 +2,32 @@
 
 # BidiBench
 
+[![npm version](https://img.shields.io/npm/v/bidibench)](https://www.npmjs.com/package/bidibench)
+[![Public interface](https://github.com/erfan-fakharie/BidiBench/actions/workflows/cli.yml/badge.svg)](https://github.com/erfan-fakharie/BidiBench/actions/workflows/cli.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-BidiBench-086650)](https://github.com/marketplace/actions/bidibench-regression-check)
+
+Run 100 bidirectional editing scenarios against your web editor and catch regressions in CI.
+
 What happens when you press **← twice** at the end of `ID سلامA`?
 
 Compare Persian, Arabic, Hebrew and English editing across CodeMirror, Tiptap, Quill, Lexical, Slate and Monaco. Inspect the logical text stored after each sequence.
 
 [Interactive results](https://erfan-fakharie.github.io/BidiBench/) · [فارسی](README.fa.md) · [Test cases](src/cases.ts) · [CI](https://github.com/erfan-fakharie/BidiBench/actions)
+
+## Try one case in a minute
+
+```sh
+npm install -D bidibench playwright
+npx playwright install chromium
+npx bidibench --case 20
+```
+
+Open `bidibench-results/report.json` to see the inserted marker. Across 18 combinations of editors and browser engines, the marker landed at three different offsets. [Inspect case 20](https://erfan-fakharie.github.io/BidiBench/?search=020#cases) or [try it in your browser](https://erfan-fakharie.github.io/BidiBench/#lab).
+
+| Example | What it checks |
+| --- | --- |
+| [Slate](examples/slate) | Compare native arrow movement with Slate's own handler |
+| [Tiptap](examples/tiptap.mjs) | Compare list and paragraph direction in the editor and exported HTML |
 
 ## Run the reference suite
 
@@ -24,10 +45,10 @@ Open `results/index.html`. The report works offline. Each browser writes a separ
 
 ## Test your own editor
 
-Install the ESM package from the release. Use Playwright with its browser installed.
+Install the ESM package from npm and download Chromium for Playwright.
 
 ```sh
-npm install -D playwright https://github.com/erfan-fakharie/BidiBench/releases/download/v1.0.0/bidibench-1.0.0.tgz
+npm install -D bidibench playwright
 npx playwright install chromium
 ```
 
@@ -71,7 +92,7 @@ npx bidibench --url http://localhost:3000/test --selector "#editor" --group fa -
 On an Ubuntu runner with your test server running and repo checked out, add this step. Leave out baseline on the first run, inspect the artifact and commit a reviewed reference JSON. Generate it on the same OS with the same options.
 
 ```yaml
-- uses: erfan-fakharie/BidiBench@v1.0.0
+- uses: erfan-fakharie/BidiBench@v1.0.1
   with:
     url: http://localhost:3000/test
     selector: "#editor"

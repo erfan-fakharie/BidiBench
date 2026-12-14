@@ -29,9 +29,23 @@ $("environment").textContent =
   all.length.toLocaleString("en-US") +
   " OBSERVATIONS";
 const demo = all.filter((r) => r.id === 20);
-for (const v of [...new Set(demo.map((x) => x.actual))].slice(0, 2)) {
-  const box = add($("variants"), "div", v);
+for (const v of new Set(demo.map((x) => x.actual))) {
+  const box = add($("variants"), "div", "");
+  add(box, "span", "Offset " + v.indexOf("|"));
+  const text = add(box, "bdi", v);
+  text.dir = "ltr";
   add(box, "span", demo.filter((r) => r.actual === v).length + " runs");
+}
+const matches = all.filter((r) => r.pass).length;
+for (const [value, label] of [
+  [unique("id").length, "scenarios"],
+  [matches, "matches"],
+  [all.length - matches, "differences"],
+  [unique("engine").length, "engines"],
+]) {
+  const item = add($("stats"), "div", "");
+  add(item, "strong", value.toLocaleString("en-US"));
+  add(item, "span", label);
 }
 const header = $("scores").insertRow();
 add(header, "th", "Editor");
@@ -68,9 +82,30 @@ for (const editor of unique("editor")) {
   }
 }
 function clearFilters() {
-  for (const f of document.querySelectorAll(".filters input,.filters select")) f.value = "";
+  for (const f of document.querySelectorAll(".filters input,.filters select"))
+    f.value = "";
 }
 let limit = 25;
+const fields = [...filters, "match", "search"];
+const query = new URLSearchParams(location.search);
+for (const key of fields) {
+  const value = query.get(key);
+  if (value) $(key).value = value;
+}
+$("share").onclick = async () => {
+  const url = new URL(location.href);
+  url.hash = "cases";
+  url.search = "";
+  for (const key of fields)
+    if ($(key).value) url.searchParams.set(key, $(key).value);
+  try {
+    await navigator.clipboard.writeText(url.href);
+    $("share").textContent = "Copied";
+    setTimeout(() => ($("share").textContent = "Copy link"), 1800);
+  } catch {
+    window.prompt("Copy this view", url.href);
+  }
+};
 function render() {
   const q = $("search").value.toLowerCase().trim();
   const list = all.filter(

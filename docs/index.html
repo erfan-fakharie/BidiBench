@@ -8,9 +8,9 @@
   <header>
     <img alt="" width="40" height="40" src="mark.svg" /><strong
       >BidiBench</strong
-    ><small>v1.0.0</small>
+    ><small>v1.0.1</small>
     <nav>
-      <a href="#cases">Cases</a
+      <a href="#lab">Try it</a><a href="#cases">Cases</a
       ><a href="https://github.com/erfan-fakharie/BidiBench">GitHub ↗</a>
     </nav>
   </header>
@@ -18,22 +18,30 @@
     <section>
       <div>
         <div class="label" id="environment">EDITOR COMPARISON</div>
-        <h1>Editing in both directions</h1>
+        <h1>Where does the <em>caret</em> land?</h1>
         <p>
           Compare what six editors store after the same keystrokes in Persian,
           Arabic, Hebrew and English.
         </p>
-        <a href="https://github.com/erfan-fakharie/BidiBench#method"
-          >Read the method ↗</a
-        >
+        <div class="links">
+          <a class="cta" href="#lab">Try the keyboard lab ↓</a
+          ><a
+            href="https://github.com/marketplace/actions/bidibench-regression-check"
+            >GitHub Action ↗</a
+          >
+        </div>
       </div>
       <aside>
         <div class="label">CASE 020 &nbsp; / &nbsp; MOVE LEFT TWICE</div>
         <div dir="ltr" class="sample">ID سلامA</div>
-        <div class="keys">← &nbsp; ← &nbsp; + &nbsp; |</div>
+        <div class="keys">
+          Press <kbd>←</kbd> <kbd>←</kbd> then insert <kbd>|</kbd>
+        </div>
         <div id="variants"></div>
+        <a href="?search=020#cases">Explore all 18 results →</a>
       </aside>
     </section>
+    <div id="stats"></div>
     <div class="top">
       <h2>Matches by editor</h2>
       <a href="https://github.com/erfan-fakharie/BidiBench/actions"
@@ -71,7 +79,10 @@
     </section>
     <div class="top" id="cases">
       <h2>Case explorer</h2>
-      <button id="reset">Reset filters</button>
+      <div>
+        <button id="share">Copy link</button>
+        <button id="reset">Reset filters</button>
+      </div>
     </div>
     <div class="filters">
       <input
@@ -92,9 +103,21 @@
     <div id="rows"></div>
     <button id="more">Show more</button>
     <footer>
-      <p><a href="https://github.com/erfan-fakharie/BidiBench/releases/tag/v1.0.0">Get the CLI ↗</a>
-      <a href="https://github.com/erfan-fakharie/BidiBench/actions/runs/49132556929">Recorded run ↗</a>
-      <a href="https://github.com/erfan-fakharie/BidiBench/blob/main/README.fa.md" lang="fa">راهنمای فارسی</a></p>
+      <p>
+        <a
+          href="https://github.com/erfan-fakharie/BidiBench/releases/tag/v1.0.0"
+          >Get the CLI ↗</a
+        >
+        <a
+          href="https://github.com/erfan-fakharie/BidiBench/actions/runs/49132556929"
+          >Recorded run ↗</a
+        >
+        <a
+          href="https://github.com/erfan-fakharie/BidiBench/blob/main/README.fa.md"
+          lang="fa"
+          >راهنمای فارسی</a
+        >
+      </p>
       Raw observations &nbsp; <span id="downloads"></span>
       <p id="versions"></p>
     </footer>

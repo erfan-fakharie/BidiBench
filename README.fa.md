@@ -3,7 +3,7 @@
 برای آزمایش مستقیم سناریوی ۲۰، بسته را از انتشار رسمی گیت‌هاب نصب کنید.
 
 ```sh
-npm install -D playwright https://github.com/erfan-fakharie/BidiBench/releases/download/v1.0.0/bidibench-1.0.0.tgz
+npm install -D bidibench playwright
 npx playwright install chromium
 npx bidibench --case 20
 ```
