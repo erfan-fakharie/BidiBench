@@ -14,7 +14,8 @@ for (const engine of [chromium, firefox, webkit]) {
   const browser = await engine.launch();
   try {
     const page = await browser.newPage();
-    for (const target of ["native", "Slate"]) {
+    let nativeText;
+    for (const target of ["native", "Slate", "Slate with native ArrowLeft"]) {
       const adapter = {
         async reset(page, dir) {
           await page.goto("about:blank");
@@ -23,7 +24,10 @@ for (const engine of [chromium, firefox, webkit]) {
               dir +
               '" style="width:480px;font:24px monospace"></main>',
           );
-          if (target === "Slate")
+          await page.evaluate((enabled) => {
+            window.nativeLeft = enabled;
+          }, target === "Slate with native ArrowLeft");
+          if (target !== "native")
             await page.addScriptTag({ content: bundle.outputFiles[0].text });
           else
             await page.evaluate(() => {
@@ -56,6 +60,15 @@ for (const engine of [chromium, firefox, webkit]) {
         );
       }
       const mixed = await testCase(page, adapter, 20);
+      assert.equal(mixed.actual.replace("|", ""), "ID سلامA");
+      assert.ok(mixed.actual.includes("|"));
+      if (target === "native") nativeText = mixed.actual;
+      else
+        assert.equal(
+          mixed.actual,
+          target === "Slate" ? "ID سلا|مA" : nativeText,
+          engine.name() + " " + target,
+        );
       output.push({
         engine: engine.name(),
         version: browser.version(),

@@ -1,5 +1,7 @@
 # Mixed-script caret movement in Slate
 
+Following [Pablo-aps's suggestion](https://github.com/ianstormtaylor/slate/discussions/6404#discussioncomment-20384932), the test now includes a third configuration. Returning true for ArrowLeft lets the browser handle that key. The test asserts offset 6 for stock Slate and compares the override against the same engine's native text. On Windows the override produced offsets 6, 4 and 4 in Chromium, Firefox and WebKit respectively. These expectations apply to the pinned versions and this specific input.
+
 In Firefox and WebKit, two left arrows from the end of `ID سلامA` put the next character at offset 6 in Slate and offset 4 in native contenteditable. Chromium placed it at 6 in both. Which behavior should an editor preserve across browsers?
 
 This standalone BidiBench example uses the published npm package and stock Slate components. It was created by the BidiBench maintainer. The upstream project has not reviewed these results.

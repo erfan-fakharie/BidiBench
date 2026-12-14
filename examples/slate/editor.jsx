@@ -9,7 +9,11 @@ const root = createRoot(document.querySelector("main"));
 flushSync(() =>
   root.render(
     <Slate editor={editor} initialValue={[{ children: [{ text: "" }] }]}>
-      <Editable />
+      <Editable
+        onKeyDown={(event) =>
+          window.nativeLeft && event.key === "ArrowLeft" ? true : undefined
+        }
+      />
     </Slate>,
   ),
 );
