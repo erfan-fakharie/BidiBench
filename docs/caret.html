@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I ran 1,800 bidirectional editing checks across six editors. Two arrow presses gave me three answers.</title><link rel="canonical" href="https://erfan-fakharie.github.io/BidiBench/caret.html"><meta property="og:image" content="https://erfan-fakharie.github.io/BidiBench/BidiBench-chart.png"><link rel="stylesheet" href="site.css"><style>body{max-width:970px}article{font:19px/1.7 Georgia,serif}h1,h2{font-family:system-ui;line-height:1.13}h1{font-size:clamp(34px,4vw,55px)}h2{margin-top:42px}img{max-width:100%}table{font:15px system-ui}code{overflow-wrap:anywhere;font-size:.88em}main{margin:48px auto}</style><header><img src="mark.svg" width="38" alt=""><a href="./">BidiBench</a><nav><a href="./#lab">Keyboard lab</a></nav></header><main><h1>I ran 1,800 bidirectional editing checks across six editors. Two arrow presses gave me three answers.</h1><small>erfan-fakharie · 14 December 2026</small><article><p>Type <code>ID سلامA</code> into an empty left-to-right paragraph. Leave the caret at the end, press <strong>Left</strong> twice, then type a vertical bar.</p>
+<p>Where did the bar go?</p>
+<p>I tried that sequence in six web editors across three browser engines. Seven runs put the bar at offset 4, nine at offset 6, and two at offset 8, right back at the end of the string.</p>
+<p>You can <a href="https://erfan-fakharie.github.io/BidiBench/#lab">try it in a native textarea</a> before looking at the <a href="https://erfan-fakharie.github.io/BidiBench/?search=020#cases">18 recorded results</a>. The lab uses your browser and keyboard. The recorded runs use Playwright on Linux.</p>
+<h2>Why I typed a vertical bar</h2>
+<p>A screenshot of a blinking caret is hard to turn into a repeatable assertion. At a boundary between scripts, the position you see can also be ambiguous. Typing one extra character gives me something concrete to inspect in the document model.</p>
+<p>Here&#39;s the original string in storage order. The first row shows zero-based UTF-16 offsets. Every character in this example occupies one code unit.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Character</td>
+<td>I</td>
+<td>D</td>
+<td>space</td>
+<td>س</td>
+<td>ل</td>
+<td>ا</td>
+<td>م</td>
+<td>A</td>
+</tr>
+</tbody></table></div>
+<p>At offset 4, the bar follows س. At offset 6, it follows ا. At offset 8, it follows the final A. You can read the result with <code>actual.indexOf(&#39;|&#39;)</code> even if your Markdown renderer displays the punctuation differently.</p>
+<h2>One case, three outcomes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Editor</th>
+<th align="right">Chromium</th>
+<th align="right">Firefox</th>
+<th align="right">WebKit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CodeMirror</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Tiptap</td>
+<td align="right">6</td>
+<td align="right">4</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Quill</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Lexical</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Slate</td>
+<td align="right">6</td>
+<td align="right">6</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>Monaco</td>
+<td align="right">6</td>
+<td align="right">6</td>
+<td align="right">6</td>
+</tr>
+</tbody></table></div>
+<p>The most interesting row to me was Slate. It consistently gave me 6, even when a plain editable element in the same engine gave me 4. I wanted to know which expectation to put in a regression test.</p>
+<h2>A control suggested by the Slate community</h2>
+<p>In <a href="https://github.com/ianstormtaylor/slate/discussions/6404#discussioncomment-20384932">a discussion about this case</a>, Pablo-aps suggested keeping Slate mounted and letting the browser handle just the left arrow.</p>
+<pre><code class="language-jsx">&lt;Editable
+  onKeyDown={event =&gt;
+    event.key === &#39;ArrowLeft&#39; ? true : undefined
+  }
+/&gt;
+</code></pre>
+<p>Returning true tells Slate to skip its own handler for this key. The callback leaves the browser&#39;s default action available.</p>
+<p>I repeated the comparison on Windows using Slate 0.147.8, slate-react 0.147.9 and Playwright 1.66.0.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th align="right">Plain contenteditable</th>
+<th align="right">Default Slate</th>
+<th align="right">Slate with native Left</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chromium 160</td>
+<td align="right">6</td>
+<td align="right">6</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>Firefox 162</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>WebKit 27.2</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">4</td>
+</tr>
+</tbody></table></div>
+<p>The override brought Slate in line with native editing in all three engines. Chromium alone would have hidden the difference.</p>
+<p>That changed how I wrote the <a href="https://github.com/erfan-fakharie/BidiBench/tree/37dd430/examples/slate">regression test</a>. For the pinned Slate configuration I assert offset 6. For the override I compare the result with a plain editable element in the same engine. The second assertion still works if a browser changes its native navigation policy.</p>
+<h2>What the full suite measured</h2>
+<p>I built <a href="https://github.com/erfan-fakharie/BidiBench">BidiBench</a> to run 100 editing sequences covering Persian, Arabic, Hebrew and English. They include deleting emoji, joining paragraphs, replacing selections, and undoing changes. Each sequence starts with an empty editor. Playwright commits text using insertText and sends keyboard commands for editing. Each adapter reads the final document from its editor.</p>
+<p><img src="BidiBench-chart.png" alt="Editor matches per 100 scenarios across Chromium, Firefox and WebKit"></p>
+<p>Across the <a href="https://github.com/erfan-fakharie/BidiBench/actions/runs/49132556929">recorded Linux run</a>, 1,569 of 1,800 observations matched the suite&#39;s expected strings. Half the scenarios matched in all 18 combinations. The other 50 accounted for all 231 differences.</p>
+<p>Case 20 alone contributed 11 differences because its reference string uses offset 4. A team shipping Slate might deliberately choose 6. Counting every mismatch as a bug would obscure that decision.</p>
+<p>The suite measures stored text. It leaves questions about shaping, physical keyboard layouts, IME composition and screen readers for separate tests. Monaco controls its own base direction, and some editors infer direction from paragraph content.</p>
+<h2>Run it on your own editor</h2>
+<p>Start with a temporary textarea using Node.js 24.</p>
+<pre><code class="language-sh">npm install -D bidibench playwright
+npx playwright install chromium
+npx bidibench --case 20
+</code></pre>
+<p>Open <code>bidibench-results/report.json</code> and compare the expected and actual strings. For an empty test page with a textarea or contenteditable element, run a group against your own selector.</p>
+<pre><code class="language-sh">npx bidibench --url http://localhost:3000/test --selector &quot;#editor&quot; --group fa --out reference
+</code></pre>
+<p>Review the report, change your editor, then rerun the same command with <code>--baseline reference/report.json --out candidate</code> in place of <code>--out reference</code>. The <a href="https://github.com/marketplace/actions/bidibench-regression-check">GitHub Action</a> can run the same comparison on pull requests.</p>
+<p>Use a disposable fixture with autosave disabled. If your editor has its own document model, <a href="https://github.com/erfan-fakharie/BidiBench#test-your-own-editor">the adapter API</a> lets you read that model directly.</p>
+<p>If you maintain an editor, which behavior do you want at a script boundary? I’d love to see a short example with your editor version, browser, input string and the offset you expect.</p>
+</article><footer>I maintain BidiBench. I used AI assistance to develop the tests and write this article. The linked runs and fixtures contain the underlying results.</footer></main></html>
