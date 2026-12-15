@@ -1,5 +1,13 @@
 # Releases
 
+## 1.0.2
+
+- Add `--list-cases` to find scenario IDs by case or language group without launching a browser.
+
+## 1.0.1
+
+- Add a Tiptap example for comparing list direction in the editor and exported HTML.
+
 ## 1.0.0
 
 - Run scenarios against a local test fixture via the CLI or reusable GitHub Action.

@@ -16,6 +16,7 @@ const { values: v } = parseArgs({
     out: { type: "string", default: "bidibench-results" },
     baseline: { type: "string" },
     strict: { type: "boolean" },
+    "list-cases": { type: "boolean" },
     help: { type: "boolean" },
   },
 });
@@ -23,7 +24,7 @@ if (v.help) {
   console.log(
     "bidibench [--url URL --selector CSS] [--engine chromium|firefox|webkit|all] [--case 20 | --group " +
       groups.join("|") +
-      "] [--baseline report.json] [--strict] [--out DIR]\nDefault target is a temporary textarea. Use isolated test fixtures only.",
+      "] [--baseline report.json] [--strict] [--out DIR]\nDefault target is a temporary textarea. Use isolated test fixtures only.\nList scenarios without launching a browser: bidibench --list-cases [--case ID | --group GROUP]",
   );
   process.exit(0);
 }
@@ -34,15 +35,26 @@ if (v.url && !["http:", "https:", "file:"].includes(new URL(v.url).protocol))
 const engines = Object.entries({ chromium, firefox, webkit }).filter(
   ([k]) => v.engine === "all" || v.engine === k,
 );
-const ids = cases
-  .map((_, i) => i + 1)
+const selectedCases = cases
+  .map(([name, direction], index) => ({
+    id: index + 1,
+    name,
+    direction,
+    group: groups[Math.floor(index / 20)],
+  }))
   .filter(
-    (id) =>
-      (!v.case || Number(v.case) === id) &&
-      (!v.group || groups[Math.floor((id - 1) / 20)] === v.group),
+    ({ id, group }) =>
+      (!v.case || Number(v.case) === id) && (!v.group || v.group === group),
   );
-if (!ids.length || !engines.length || (v.case && v.group))
+if (!selectedCases.length || !engines.length || (v.case && v.group))
   throw Error("Invalid run selection. See --help");
+
+if (v["list-cases"]) {
+  for (const { id, group, direction, name } of selectedCases) {
+    console.log(`#${id} [${group}, ${direction}] ${name}`);
+  }
+  process.exit(0);
+}
 const previous = v.baseline
   ? JSON.parse(readFileSync(v.baseline, "utf8"))
   : null;
@@ -61,7 +73,7 @@ for (const [engine, type] of engines) {
     const page = await browser.newPage();
     page.setDefaultTimeout(10000);
     const field = page.locator(v.selector || "textarea");
-    for (const id of ids) {
+    for (const { id } of selectedCases) {
       const result = await testCase(
         page,
         {

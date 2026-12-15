@@ -73,6 +73,13 @@ try {
 
 ## Check for regressions
 
+Use the case catalog to find an ID before running a browser. Each row shows the ID, language group, base direction, and scenario name.
+
+```sh
+npx bidibench --list-cases
+npx bidibench --list-cases --group fa
+```
+
 The CLI works with an empty textarea or contenteditable element. Each case reloads the URL, focuses the field and edits its contents. Use a disposable local test page with no autosave or network side effects. Leave out both URL and selector to try a built-in textarea.
 
 ```sh
