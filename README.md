@@ -35,6 +35,8 @@ Open `bidibench-results/report.json` to see the inserted marker. Across 18 combi
 
 ## Compare native RTL controls
 
+[Run four boundary checks](examples/rtl-boundaries.md) for Arabic whitespace, word movement across newlines, Quill list spacing and CKEditor soft breaks. The example includes recorded results from three engines.
+
 After installing the reference suite dependencies and browsers below, run [the native controls](examples/rtl-controls.mjs) with `node examples/rtl-controls.mjs`. Each JSON line records a browser version, Shift+Arrow selection offsets in a Hebrew contenteditable, and how a textarea with automatic direction handles a numeric prefix, Hebrew, clearing and English. Compare these with your editor on the same platform. The traces capture logical offsets and direction only. Check visual anchoring separately.
 
 ## Run the reference suite
