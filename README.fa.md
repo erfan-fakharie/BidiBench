@@ -1,11 +1,19 @@
 # بیدی‌بنچ ۱.۰.۰
 
-برای آزمایش مستقیم سناریوی ۲۰، بسته را از انتشار رسمی گیت‌هاب نصب کنید.
+[سناریوی ۲۰ را بدون نصب باز کنید](https://erfan-fakharie.github.io/BidiBench/?case=20#lab). نشانگر را بعد از A بگذارید، دو بار کلید چپ را بزنید و علامت | را تایپ کنید. از گزینهٔ Report a difference برای گزارش اختلاف استفاده کنید.
+
+برای اجرای همین سناریو در خط فرمان، بسته را از npm نصب کنید.
 
 ```sh
 npm install -D bidibench playwright
 npx playwright install chromium
 npx bidibench --case 20
+```
+
+برای فهرست سناریوها، ابتدا [نسخهٔ ۱.۰.۲ گیت‌هاب](https://github.com/erfan-fakharie/BidiBench/releases/download/v1.0.2/bidibench-1.0.2.tgz) را با دستور زیر نصب کنید.
+
+```sh
+npm install -D https://github.com/erfan-fakharie/BidiBench/releases/download/v1.0.2/bidibench-1.0.2.tgz
 ```
 
 با دستور `npx bidibench --list-cases --group fa` شماره، گروه، جهت پایه و نام سناریوهای فارسی را بدون اجرای مرورگر ببینید. برای دیدن همهٔ سناریوها، `--group fa` را حذف کنید.

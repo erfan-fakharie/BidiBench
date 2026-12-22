@@ -139,6 +139,8 @@ function render() {
         r.engine,
     );
     add(s, "b", r.pass ? "Match" : "Difference");
+    add(d, "a", "Try case " + r.id + " in the keyboard lab").href =
+      "?case=" + r.id + "#lab";
     add(
       d,
       "p",

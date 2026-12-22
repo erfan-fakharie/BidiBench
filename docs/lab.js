@@ -22,6 +22,19 @@ function update() {
 }
 function restart() {
   const x = examples[$("example").selectedIndex];
+  $("copyCase").textContent = "Copy case link";
+  const issue = new URL("https://github.com/erfan-fakharie/BidiBench/issues/new");
+  issue.searchParams.set("title", "Lab case " + x.id + " · " + x.name);
+  issue.searchParams.set("body", [
+    "Reproduce: " + caseLink(),
+    "Steps: " + JSON.stringify(x.steps),
+    "Expected text: " + JSON.stringify(x.expected),
+    "",
+    "Browser, version and OS: ",
+    "Actual text (use only the public sample): ",
+    "Does it repeat after Restart? ",
+  ].join("\n"));
+  $("reportCase").href = issue.href;
   field.dir = x.dir;
   const manual = x.steps.includes("@Control+z");
   field.value = manual ? "" : x.steps[0];
@@ -36,7 +49,27 @@ function restart() {
   $("expectedText").textContent = x.expected || "∅";
   update();
 }
-$("example").value = "20";
+function caseLink() {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("case", $("example").value);
+  url.hash = "lab";
+  return url.href;
+}
+
+$("copyCase").onclick = async () => {
+  const link = caseLink();
+  try {
+    await navigator.clipboard.writeText(link);
+    if (link === caseLink()) $("copyCase").textContent = "Link copied";
+  } catch {
+    window.prompt("Copy the case link", link);
+  }
+};
+
+const requested = query.get("case");
+$("example").value = examples.some((x) => String(x.id) === requested)
+  ? requested
+  : "20";
 restart();
 for (const k of ["input", "select", "keyup", "click"])
   field.addEventListener(k, update);

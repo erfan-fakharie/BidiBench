@@ -16,6 +16,10 @@ Compare Persian, Arabic, Hebrew and English editing across CodeMirror, Tiptap, Q
 
 ## Try one case in a minute
 
+[Open case 20 without installing anything](https://erfan-fakharie.github.io/BidiBench/?case=20#lab). Click after the final A, press Left twice, then type a vertical bar (|). Expand **Expected text and Unicode** to compare the result. Use **Copy case link** to share a fresh sample or **Report a difference** to draft a GitHub issue. The lab uses a native textarea. The recorded editor results are separate.
+
+To run the same case from the command line:
+
 ```sh
 npm install -D bidibench playwright
 npx playwright install chromium
@@ -76,6 +80,7 @@ try {
 Use the case catalog to find an ID before running a browser. Each row shows the ID, language group, base direction, and scenario name.
 
 ```sh
+npm install -D https://github.com/erfan-fakharie/BidiBench/releases/download/v1.0.2/bidibench-1.0.2.tgz
 npx bidibench --list-cases
 npx bidibench --list-cases --group fa
 ```
@@ -119,6 +124,8 @@ Text is committed via Playwright insertText, with real keyboard commands for edi
 The site ships a recorded Linux snapshot. CI artifacts contain newer individual runs. The 0.1.0 Windows results in evidence/ use a smaller corpus and different versions. Compare like environments.
 
 ## Contribute
+
+[Try a keyboard case](https://erfan-fakharie.github.io/BidiBench/?case=20#lab) or [propose a missing language example](https://github.com/erfan-fakharie/BidiBench/issues/new?template=language-example.md). A small reproducible example is enough.
 
 Include a minimal input sequence, requested direction, expected Unicode string, platform and browser versions. Explain direction assumptions and avoid private data. Run the suite twice before reporting differences upstream.
 
