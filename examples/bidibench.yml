@@ -1,0 +1,22 @@
+name: Check Persian editing
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  editing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create an empty local editor
+        run: |
+          mkdir -p "$RUNNER_TEMP/bidi"
+          echo '<!doctype html><meta charset="utf-8"><textarea id="editor"></textarea>' > "$RUNNER_TEMP/bidi/editor.html"
+      - uses: erfan-fakharie/BidiBench@e17a47650f03c5047e862d2db2605557cee6831b # v1.0.2
+        with:
+          url: file://${{ runner.temp }}/bidi/editor.html
+          selector: "#editor"
+          engine: chromium
+          group: fa

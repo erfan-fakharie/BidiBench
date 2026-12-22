@@ -101,6 +101,10 @@ npx bidibench --url http://localhost:3000/test --selector "#editor" --group fa -
 
 ## GitHub Action
 
+[Copy the single-file workflow](examples/bidibench.yml) into `.github/workflows/bidibench.yml` on your default branch. Open **Actions → Check Persian editing → Run workflow**. The first run tests 20 Persian cases on a temporary textarea in Chromium. Open the run summary and download the `bidibench-chromium-fa` artifact for the full report.
+
+To test your own editor, replace the fixture step with your test server startup and set `url` and `selector` to an empty test field. Run twice before choosing a baseline. A green first run means the checks completed. Inspect differences in the summary.
+
 On an Ubuntu runner with your test server running and repo checked out, add this step. Leave out baseline on the first run, inspect the artifact and commit a reviewed reference JSON. Generate it on the same OS with the same options.
 
 ```yaml
