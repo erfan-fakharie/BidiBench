@@ -33,6 +33,10 @@ Open `bidibench-results/report.json` to see the inserted marker. Across 18 combi
 | [Slate](examples/slate) | Compare native arrow movement with Slate's own handler |
 | [Tiptap](examples/tiptap.mjs) | Compare list and paragraph direction in the editor and exported HTML |
 
+## Compare native RTL controls
+
+After installing the reference suite dependencies and browsers below, run [the native controls](examples/rtl-controls.mjs) with `node examples/rtl-controls.mjs`. Each JSON line records a browser version, Shift+Arrow selection offsets in a Hebrew contenteditable, and how a textarea with automatic direction handles a numeric prefix, Hebrew, clearing and English. Compare these with your editor on the same platform. The traces capture logical offsets and direction only. Check visual anchoring separately.
+
 ## Run the reference suite
 
 Use Node.js 24 on Windows or Linux.
